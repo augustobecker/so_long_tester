@@ -20,10 +20,10 @@
   MAP2="maps/invalid/map-empty-line2.ber"
   MAP3="maps/invalid/map-empty-line3.ber"
   MAP4="maps/invalid/map-empty-line4.ber"
-ERROR1=$(./../so_long $MAP1 | grep "Error" | wc -l)
-ERROR2=$(./../so_long $MAP2 | grep "Error" | wc -l)
-ERROR3=$(./../so_long $MAP3 | grep "Error" | wc -l)
-ERROR4=$(./../so_long $MAP4 | grep "Error" | wc -l)
+ERROR1=$(./../so_long $MAP1 2>&1 | grep "Error" | wc -l)
+ERROR2=$(./../so_long $MAP2 2>&1 | grep "Error" | wc -l)
+ERROR3=$(./../so_long $MAP3 2>&1 | grep "Error" | wc -l)
+ERROR4=$(./../so_long $MAP4 2>&1 | grep "Error" | wc -l)
 
 if [ ${ERROR1} -ge 1 ]
 then
