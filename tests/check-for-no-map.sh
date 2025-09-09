@@ -16,11 +16,9 @@
 GREEN="\033[0;32m"
   RED="\033[0;31m"
 RESET="\033[0m"
-  MAP="Maps/invalid/no-map.ber"
-  VAL=$(valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --quiet --tool=memcheck --keep-debuginfo=yes ./../so_long $MAP | grep "Error" > check)
+  MAP="../maps/invalid/no-map.ber"
+valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes --quiet --tool=memcheck --keep-debuginfo=yes ./../so_long $MAP 2>&1 | grep "Error" > check
 ERROR=$(grep "Error" check | wc -l)
-
-${VAL}
 
 if [ ${ERROR} -ge 1 ]
 then
